@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工事作業申請 — 確認・提出</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="stepper">
+  <div class="step done"><div class="step-num">✓</div><span class="step-label">工事内容入力</span></div>
+  <div class="step-sep"></div>
+  <div class="step done"><div class="step-num">✓</div><span class="step-label">作業者・協力業者</span></div>
+  <div class="step-sep"></div>
+  <div class="step done"><div class="step-num">✓</div><span class="step-label">車両・書類</span></div>
+  <div class="step-sep"></div>
+  <div class="step active"><div class="step-num">4</div><span class="step-label">確認・提出</span></div>
+</div>
+
+<div class="main" id="confirm-view">
+  <div class="notice-box">内容をご確認の上、「承認依頼を提出する」ボタンを押してください。</div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <span class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">工事基本情報</span>
+      <a href="construction_1.html" style="font-size:12px;color:var(--blue);">修正する</a>
+    </div>
+    <table class="confirm-table">
+      <tr><th>工事種別</th><td>空調・設備工事</td></tr>
+      <tr><th>作業日時</th><td>2025年6月10日（火）08:00〜17:00</td></tr>
+      <tr><th>作業場所</th><td>第1工場　B棟 機械室</td></tr>
+      <tr><th>訪問先部署</th><td>製造部</td></tr>
+      <tr><th>MW社担当者</th><td>鈴木 一郎</td></tr>
+      <tr><th>工事内容</th><td>空調設備の定期点検および冷媒フィルターの交換作業。B棟機械室の室外機2台が対象。</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <span class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">作業者（3名）</span>
+      <a href="construction_2.html" style="font-size:12px;color:var(--blue);">修正する</a>
+    </div>
+    <div class="person-row">
+      <div class="person-avatar">TT</div>
+      <div style="flex:1;"><div class="person-name">田中 太郎　<span style="font-weight:400;font-size:11px;color:var(--gray-400);">山田建設株式会社（自社）</span></div></div>
+      <span class="badge badge-ok">資格 OK</span>
+    </div>
+    <div class="person-row">
+      <div class="person-avatar">KS</div>
+      <div style="flex:1;"><div class="person-name">佐藤 健二　<span style="font-weight:400;font-size:11px;color:var(--gray-400);">山田建設株式会社（自社）</span></div></div>
+      <span class="badge badge-ok">資格 OK</span>
+    </div>
+    <div class="person-row">
+      <div class="person-avatar" style="background:rgba(13,148,136,0.15);color:var(--teal);">YY</div>
+      <div style="flex:1;"><div class="person-name">山本 義雄　<span style="font-weight:400;font-size:11px;color:var(--gray-400);">株式会社山本工業（協力業者）</span></div></div>
+      <span class="badge badge-ok">資格 OK</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <span class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">車両・添付書類</span>
+      <a href="construction_3.html" style="font-size:12px;color:var(--blue);">修正する</a>
+    </div>
+    <table class="confirm-table">
+      <tr><th>入構車両</th><td>品川 500 あ 1234（ハイエース 白）</td></tr>
+      <tr><th>安全計画書</th><td>安全計画書_山田建設_20250610.pdf　<span class="badge badge-ok" style="font-size:10px;">添付済み</span></td></tr>
+    </table>
+  </div>
+
+  <div class="btn-row btn-row-spread">
+    <a href="construction_3.html" class="btn btn-ghost">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>
+      戻る
+    </a>
+    <button class="btn btn-primary" onclick="showComplete()">
+      承認依頼を提出する
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><polyline points="3 8 6 11 13 4"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- 完了画面 -->
+<div class="main" id="complete-view" style="display:none;">
+  <div class="card">
+    <div class="complete-box">
+      <div class="complete-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" style="width:32px;height:32px;"><polyline points="4 12 9 17 20 7"/></svg>
+      </div>
+      <div class="complete-title">承認依頼を提出しました</div>
+      <div class="complete-id">申請番号：2025-0610-042</div>
+      <div class="complete-sub">
+        MW社担当者（製造部 鈴木 一郎）に承認依頼メールを送信しました。<br>
+        承認完了後、登録されている全作業者のメールアドレスに<br>
+        入退館QRと工事内容PDFが自動送付されます。
+      </div>
+      <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;">
+        <a href="history.html" class="btn btn-outline">申請履歴を確認する</a>
+        <a href="home.html" class="btn btn-primary">ホームへ戻る</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showComplete() {
+  document.getElementById('confirm-view').style.display = 'none';
+  document.getElementById('complete-view').style.display = 'block';
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

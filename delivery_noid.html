@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>納品・引取・出荷申請（業者IDなし）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+<div class="stepper"><div class="step active"><div class="step-num">1</div><span class="step-label">基本情報入力</span></div><div class="step-sep"></div><div class="step "><div class="step-num">2</div><span class="step-label">確認・提出</span></div></div>
+<div class="main">
+<div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+  <a href="home.html" style="color:var(--blue);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>ホームへ戻る</a>
+</div>
+<div class="info-box">業者IDなしの場合、グループ承認のみのルートで処理されます。</div>
+<div class="card">
+  <div class="card-title">来場者・会社情報</div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">氏名<span class="req">※</span></label><input type="text" class="form-input" placeholder="氏名"></div>
+    <div class="form-group"><label class="form-label">会社名<span class="req">※</span></label><input type="text" class="form-input" placeholder="会社名"></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">電話番号<span class="req">※</span></label><input type="tel" class="form-input" placeholder="090-0000-0000"></div>
+    <div class="form-group"><label class="form-label">メールアドレス<span class="req">※</span></label><input type="email" class="form-input" placeholder="email@example.com"></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-title">来場情報</div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">来場日<span class="req">※</span></label><input type="date" class="form-input"></div>
+    <div class="form-group"><label class="form-label">来場時刻<span class="req">※</span></label><input type="time" class="form-input"></div>
+  </div>
+  <div class="form-group"><label class="form-label">申請種別<span class="req">※</span></label><select class="form-select"><option>納品</option><option>引取</option><option>出荷</option></select></div>
+  <div class="form-group"><label class="form-label">品目・内容<span class="req">※</span></label><input type="text" class="form-input" placeholder="例：設備部品 10箱"></div>
+  <div class="form-group"><label class="form-label">訪問先部署<span class="req">※</span></label><select class="form-select"><option>購買部</option><option>製造部</option><option>設備管理部</option></select></div>
+  <div class="form-group"><label class="form-label">MW社担当者名<span class="req">※</span></label><input type="text" class="form-input" placeholder="担当者名"></div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">車両番号<span class="opt">任意</span></label><input type="text" class="form-input" placeholder="品川 500 あ 1234"></div>
+    <div class="form-group"><label class="form-label">車種<span class="opt">任意</span></label><input type="text" class="form-input" placeholder="軽トラ（白）"></div>
+  </div>
+</div>
+<div class="btn-row" style="justify-content:space-between;">
+  <a href="home.html" class="btn btn-ghost">キャンセル</a>
+  <button class="btn btn-primary" onclick="alert('承認依頼を提出しました。\n\nグループ承認のみのルートで処理されます。\n承認完了後に入退館QRが届きます。');location.href='home.html'">承認依頼を提出する <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><polyline points="3 8 6 11 13 4"/></svg></button>
+</div>
+</div></body></html>

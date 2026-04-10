@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工事作業申請 — 工事内容入力</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="stepper">
+  <div class="step active"><div class="step-num">1</div><span class="step-label">工事内容入力</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">2</div><span class="step-label">作業者・協力業者</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">3</div><span class="step-label">車両・書類</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">4</div><span class="step-label">確認・提出</span></div>
+</div>
+
+<div class="main">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+    <a href="home.html" style="color:var(--blue);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>ホームへ戻る
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-title">工事基本情報</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">作業開始日<span class="req">※</span></label>
+        <input type="date" class="form-input" value="2025-06-10">
+      </div>
+      <div class="form-group">
+        <label class="form-label">作業終了日<span class="req">※</span></label>
+        <input type="date" class="form-input" value="2025-06-10">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">作業開始時刻<span class="req">※</span></label>
+        <input type="time" class="form-input" value="08:00">
+      </div>
+      <div class="form-group">
+        <label class="form-label">作業終了時刻<span class="req">※</span></label>
+        <input type="time" class="form-input" value="17:00">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">工事種別<span class="req">※</span></label>
+      <select class="form-select">
+        <option>選択してください</option>
+        <option selected>空調・設備工事</option>
+        <option>電気工事</option>
+        <option>配管工事</option>
+        <option>設備点検・保守</option>
+        <option>土木・建築工事</option>
+        <option>その他</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">作業場所<span class="req">※</span></label>
+      <div style="display:flex;gap:8px;">
+        <select class="form-select" style="flex:1;">
+          <option>第1工場</option>
+          <option>第2工場</option>
+          <option>管理棟</option>
+          <option>倉庫</option>
+        </select>
+        <input type="text" class="form-input" style="flex:1;" placeholder="詳細（例：B棟 3F 機械室）" value="B棟 機械室">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">訪問先部署<span class="req">※</span></label>
+      <select class="form-select">
+        <option>選択してください</option>
+        <option selected>製造部</option>
+        <option>設備管理部</option>
+        <option>総務部</option>
+        <option>品質管理部</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">MW社担当者名<span class="req">※</span></label>
+      <input type="text" class="form-input" placeholder="担当者名を入力" value="鈴木 一郎">
+      <div class="form-hint">承認依頼メールが送付されます</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">工事内容<span class="req">※</span></label>
+      <textarea class="form-textarea" rows="4" placeholder="工事・作業の内容を具体的に記載してください">空調設備の定期点検および冷媒フィルターの交換作業。B棟機械室の室外機2台が対象。</textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">備考<span class="opt">任意</span></label>
+      <textarea class="form-textarea" rows="2" placeholder="承認者に伝えたい補足事項があれば記入してください"></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row btn-row-spread">
+    <button class="btn btn-save" onclick="alert('下書きとして保存しました。申請履歴から続きを編集できます。')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M13 13H3V3h7l3 3v7z"/><rect x="5" y="9" width="6" height="4"/><rect x="5" y="3" width="5" height="3"/></svg>
+      一時保存
+    </button>
+    <div style="display:flex;gap:8px;">
+      <a href="home.html" class="btn btn-ghost">キャンセル</a>
+      <a href="construction_2.html" class="btn btn-primary">
+        次へ　作業者選択
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M6 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

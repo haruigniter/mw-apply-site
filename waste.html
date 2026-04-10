@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>廃棄物申請</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.waste-card { border:1.5px solid var(--gray-200);border-radius:10px;padding:14px 16px;cursor:pointer;margin-bottom:8px;transition:all 0.15s;display:flex;gap:12px;align-items:flex-start; }
+.waste-card:hover { border-color:var(--blue);background:var(--blue-pale); }
+.waste-card.selected { border-color:var(--blue);background:var(--blue-pale); }
+.waste-card input { accent-color:var(--blue);margin-top:3px;flex-shrink:0; }
+.waste-sub-list { padding-left:8px;margin-top:8px; }
+.waste-sub { display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--gray-600);transition:background 0.1s; }
+.waste-sub:hover { background:rgba(37,99,235,0.06); }
+.waste-sub input { accent-color:var(--blue); }
+.auto-route { display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:10px;margin-top:4px; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="stepper">
+  <div class="step active"><div class="step-num">1</div><span class="step-label">廃棄物種別選択</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">2</div><span class="step-label">基本情報入力</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">3</div><span class="step-label">確認・提出</span></div>
+</div>
+
+<div class="main">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+    <a href="home.html" style="color:var(--blue);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>ホームへ戻る
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-title">廃棄物種別の選択</div>
+    <div class="info-box">廃棄物の種別を選択すると、担当管轄（管理部・事業部）が自動で決定されます。</div>
+
+    <!-- 産業廃棄物 -->
+    <div class="waste-card" id="w1" onclick="selectWaste('w1')">
+      <input type="radio" name="waste" id="r1">
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:500;color:var(--gray-800);">産業廃棄物・廃液</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">マニフェスト要</div>
+        <div class="waste-sub-list">
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 廃油・廃液・廃溶剤<span class="auto-route" style="background:rgba(13,148,136,0.1);color:var(--teal);">→ 管理部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 汚泥<span class="auto-route" style="background:rgba(13,148,136,0.1);color:var(--teal);">→ 管理部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 廃プラスチック・廃ゴム<span class="auto-route" style="background:rgba(124,58,237,0.1);color:var(--purple);">→ 事業部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 廃金属・廃電子部品<span class="auto-route" style="background:rgba(124,58,237,0.1);color:var(--purple);">→ 事業部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> その他産業廃棄物<span class="auto-route" style="background:rgba(217,119,6,0.1);color:var(--amber);">→ 要確認</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- 一般廃棄物 -->
+    <div class="waste-card" id="w2" onclick="selectWaste('w2')">
+      <input type="radio" name="waste" id="r2">
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:500;color:var(--gray-800);">一般廃棄物</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">マニフェスト不要</div>
+        <div class="auto-route" style="background:var(--gray-100);color:var(--gray-500);margin-top:6px;">→ 直接申請フロー</div>
+      </div>
+    </div>
+
+    <!-- 有価物 -->
+    <div class="waste-card" id="w3" onclick="selectWaste('w3')">
+      <input type="radio" name="waste" id="r3">
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:500;color:var(--gray-800);">有価物</div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">売却・リサイクル目的の搬出</div>
+        <div class="waste-sub-list">
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 金属スクラップ<span class="auto-route" style="background:rgba(124,58,237,0.1);color:var(--purple);">→ 事業部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 古紙・段ボール<span class="auto-route" style="background:rgba(13,148,136,0.1);color:var(--teal);">→ 管理部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> 廃プラ（有価）<span class="auto-route" style="background:rgba(124,58,237,0.1);color:var(--purple);">→ 事業部管轄</span></label>
+          <label class="waste-sub"><input type="radio" name="waste-sub"> その他有価物<span class="auto-route" style="background:rgba(217,119,6,0.1);color:var(--amber);">→ 要確認</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="route-result" style="display:none;" class="card" style="background:var(--green-pale);">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg viewBox="0 0 20 20" fill="none" stroke="#16a34a" stroke-width="1.5" style="width:20px;height:20px;flex-shrink:0;"><polyline points="4 10 8 14 16 6"/></svg>
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--green);" id="route-text">管轄が決定しました</div>
+        <div style="font-size:12px;color:var(--green);opacity:0.8;" id="route-sub">次のステップで詳細を入力してください</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row" style="justify-content:flex-end;">
+    <a href="home.html" class="btn btn-ghost">キャンセル</a>
+    <button class="btn btn-primary" onclick="goNext()">
+      次へ　基本情報入力
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M6 4l4 4-4 4"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+function selectWaste(id) {
+  ['w1','w2','w3'].forEach(w => document.getElementById(w).classList.remove('selected'));
+  document.getElementById(id).classList.add('selected');
+  document.getElementById(id).querySelector('input[type=radio]').checked = true;
+  const result = document.getElementById('route-result');
+  result.style.display = 'block';
+  result.style.background = '#f0fdf4';
+  result.style.border = '1px solid rgba(22,163,74,0.2)';
+  result.style.borderRadius = '8px';
+  result.style.padding = '14px';
+  result.style.marginBottom = '0';
+}
+function goNext() {
+  const sel = document.querySelector('.waste-card.selected');
+  if (!sel) { alert('廃棄物種別を選択してください'); return; }
+  location.href = 'waste_input.html';
+}
+</script>
+</body>
+</html>

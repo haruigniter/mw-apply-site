@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>業者登録・修正</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="main" style="max-width:800px;">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+    <a href="home.html" style="color:var(--blue);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>ホームへ戻る</a>
+    <span style="color:var(--gray-300);">/</span>
+    <span style="font-size:12px;color:var(--gray-500);">業者登録・修正</span>
+  </div>
+
+  <!-- 業者基本情報 -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <div class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">業者基本情報</div>
+      <span style="font-size:12px;color:var(--gray-400);">業者ID：VND-K7mP2xQn</span>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">会社名</label>
+        <input type="text" class="form-input" value="山田建設株式会社">
+      </div>
+      <div class="form-group">
+        <label class="form-label">法人番号 / 仕入先番号</label>
+        <input type="text" class="form-input" value="1234567890123">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">業者主担当者氏名</label>
+      <input type="text" class="form-input" value="田中 太郎">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">メールアドレス</label>
+        <input type="email" class="form-input" value="tanaka@yamada-const.co.jp">
+      </div>
+      <div class="form-group">
+        <label class="form-label">電話番号</label>
+        <input type="tel" class="form-input" value="03-1234-5678">
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+      <button class="btn btn-primary" onclick="alert('業者情報を保存しました。')">保存する</button>
+    </div>
+  </div>
+
+  <!-- パスワード管理 -->
+  <div class="card">
+    <div class="card-title">パスワード管理</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--gray-200);border-radius:8px;">
+        <div><div style="font-size:13px;font-weight:500;">登録パス</div><div style="font-size:11px;color:var(--gray-400);">個人セルフ登録時の合言葉（業者内全員共通）</div></div>
+        <button class="btn btn-outline" style="font-size:11px;padding:5px 12px;" onclick="alert('登録パスを変更しました。')">変更する</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--gray-200);border-radius:8px;">
+        <div><div style="font-size:13px;font-weight:500;">連結パス</div><div style="font-size:11px;color:var(--gray-400);">協力業者との情報連携用（現在の設定：設定済み）</div></div>
+        <button class="btn btn-outline" style="font-size:11px;padding:5px 12px;" onclick="alert('連結パスを変更しました。変更後は既存の連結が切れます。')">変更する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- メンバー一覧 -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <div class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">個人ID　メンバー一覧</div>
+      <button class="btn btn-outline" style="font-size:11px;padding:5px 12px;" onclick="addMember()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
+        メンバー追加
+      </button>
+    </div>
+    <div id="member-list">
+      <div class="person-row">
+        <div class="person-avatar">TT</div>
+        <div style="flex:1;">
+          <div class="person-name">田中 太郎　<span style="font-size:10px;padding:1px 6px;border-radius:4px;background:var(--blue-pale);color:var(--blue);">主担当</span></div>
+          <div class="person-sub">個人ID: 0000000000000042　/ tanaka@yamada-const.co.jp</div>
+        </div>
+        <button style="font-size:11px;color:var(--gray-400);background:none;border:none;cursor:pointer;">編集</button>
+      </div>
+      <div class="person-row">
+        <div class="person-avatar">KS</div>
+        <div style="flex:1;">
+          <div class="person-name">佐藤 健二</div>
+          <div class="person-sub">個人ID: 0000000000000043　/ sato@yamada-const.co.jp</div>
+        </div>
+        <button style="font-size:11px;color:var(--gray-400);background:none;border:none;cursor:pointer;">編集</button>
+      </div>
+      <div class="person-row">
+        <div class="person-avatar">YM</div>
+        <div style="flex:1;">
+          <div class="person-name">松本 勇</div>
+          <div class="person-sub">個人ID: 0000000000000044　/ matsumoto@yamada-const.co.jp</div>
+        </div>
+        <button style="font-size:11px;color:var(--gray-400);background:none;border:none;cursor:pointer;">編集</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 連結業者 -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gray-100);">
+      <div class="card-title" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">連結業者の管理</div>
+      <button class="btn btn-outline" style="font-size:11px;padding:5px 12px;" onclick="alert('連結業者の追加画面に遷移します。\n\n相手先の業者ID＋連結パスを入力してください。')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px;"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
+        業者を追加
+      </button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid rgba(13,148,136,0.2);border-radius:8px;background:var(--teal-pale);">
+      <div>
+        <div style="font-size:13px;font-weight:500;color:var(--teal);">株式会社山本工業</div>
+        <div style="font-size:11px;color:var(--gray-400);">VND-AB3Xyz12　/ 連結済み</div>
+      </div>
+      <button style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;" onclick="alert('株式会社山本工業との連結を解除しますか？\n\n解除後は工事申請で同社のメンバーを選択できなくなります。')">連結解除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function addMember() {
+  const modal = confirm('メンバー追加方法を選択してください。\n\nOK → 担当者が情報を入力して追加\nキャンセル → 登録パスをメンバー本人に共有してセルフ登録');
+  if (modal) {
+    alert('メンバー追加フォームを表示します。\n\n氏名・メールアドレス・電話番号・資格情報を入力してください。');
+  } else {
+    alert('登録パスをメンバー本人に共有してください。\n\nメンバーが申請サイトのトップページから「新規個人登録」を選択し、業者ID＋登録パスを入力して自分で登録できます。');
+  }
+}
+</script>
+</body>
+</html>

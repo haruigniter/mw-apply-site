@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>申請履歴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.tab { display:flex;border-bottom:1px solid var(--gray-200);margin-bottom:16px; }
+.tab-item { padding:8px 16px;font-size:12px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--gray-400);transition:all 0.15s;white-space:nowrap; }
+.tab-item.active { color:var(--blue);border-bottom-color:var(--blue);font-weight:500; }
+.app-card { background:white;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:all 0.15s;border-left:3px solid transparent; }
+.app-card:hover { border-color:var(--blue-light);border-left-color:var(--blue-light);box-shadow:0 1px 4px rgba(0,0,0,0.07); }
+.app-card-top { display:flex;align-items:center;gap:8px;margin-bottom:6px; }
+.app-card-name { font-size:13px;font-weight:500;color:var(--gray-800); }
+.app-card-meta { display:flex;gap:12px;font-size:11px;color:var(--gray-400); }
+.status-badge { padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="main" style="max-width:800px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <div>
+      <div style="font-family:'DM Sans',sans-serif;font-size:20px;font-weight:600;color:var(--gray-800);">申請履歴</div>
+      <div style="font-size:12px;color:var(--gray-400);">山田建設株式会社の申請一覧</div>
+    </div>
+    <a href="home.html" style="color:var(--blue);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px;">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>ホームへ
+    </a>
+  </div>
+
+  <div class="tab">
+    <div class="tab-item active" onclick="showTab('all',this)">すべて</div>
+    <div class="tab-item" onclick="showTab('pending',this)">承認待ち</div>
+    <div class="tab-item" onclick="showTab('approved',this)">承認済み</div>
+    <div class="tab-item" onclick="showTab('draft',this)">下書き</div>
+    <div class="tab-item" onclick="showTab('sendback',this)">差し戻し</div>
+  </div>
+
+  <div id="list-all">
+    <!-- 差し戻し -->
+    <div class="app-card" style="border-left-color:var(--orange);" onclick="showDetail('sendback')">
+      <div class="app-card-top">
+        <span class="status-badge" style="background:var(--orange-pale);color:var(--orange);">差し戻し</span>
+        <span class="badge badge-gray" style="font-size:10px;">工事作業申請</span>
+        <span style="font-size:11px;color:var(--red);margin-left:auto;display:flex;align-items:center;gap:4px;">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block;"></span>対応が必要です
+        </span>
+      </div>
+      <div class="app-card-name">空調設備点検・フィルター交換　第1工場B棟</div>
+      <div class="app-card-meta">
+        <span>2025/06/10（火）08:00〜17:00</span>
+        <span>#2025-0610-038</span>
+        <span>製造部 鈴木 一郎</span>
+      </div>
+      <div style="font-size:11px;color:var(--orange);margin-top:6px;padding:6px 8px;background:var(--orange-pale);border-radius:4px;">
+        差し戻し理由：松本 勇さんの資格証明書を追加してください
+      </div>
+    </div>
+
+    <!-- 承認待ち P1 -->
+    <div class="app-card" onclick="showDetail('p1')">
+      <div class="app-card-top">
+        <span class="status-badge" style="background:var(--amber-pale);color:var(--amber);">担当承認待ち</span>
+        <span class="badge badge-gray" style="font-size:10px;">工事作業申請</span>
+      </div>
+      <div class="app-card-name">空調設備点検・フィルター交換　第1工場B棟</div>
+      <div class="app-card-meta">
+        <span>2025/06/10（火）08:00〜17:00</span>
+        <span>#2025-0610-042</span>
+        <span>製造部 鈴木 一郎</span>
+      </div>
+    </div>
+
+    <!-- 承認済み -->
+    <div class="app-card" onclick="showDetail('approved')">
+      <div class="app-card-top">
+        <span class="status-badge" style="background:var(--green-pale);color:var(--green);">承認済み</span>
+        <span class="badge badge-gray" style="font-size:10px;">納品・引取申請</span>
+      </div>
+      <div class="app-card-name">部品納品　第2工場　購買部</div>
+      <div class="app-card-meta">
+        <span>2025/06/05（木）10:00〜11:00</span>
+        <span>#2025-0605-021</span>
+        <span>購買部 山本 次郎</span>
+      </div>
+    </div>
+
+    <!-- 下書き -->
+    <div class="app-card" style="border-left-color:var(--gray-300);" onclick="location.href='construction_1.html'">
+      <div class="app-card-top">
+        <span class="status-badge" style="background:var(--gray-100);color:var(--gray-500);">下書き</span>
+        <span class="badge badge-gray" style="font-size:10px;">工事作業申請</span>
+        <span style="font-size:11px;color:var(--blue);margin-left:auto;">編集を続ける →</span>
+      </div>
+      <div class="app-card-name">電気設備点検　管理棟</div>
+      <div class="app-card-meta">
+        <span>2025/06/15（月）予定</span>
+        <span>#draft-0003</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 申請詳細モーダル -->
+  <div id="detail-modal" style="display:none;position:fixed;inset:0;background:rgba(15,31,61,0.5);z-index:500;overflow-y:auto;padding:40px 20px;">
+    <div style="background:white;border-radius:12px;max-width:560px;margin:0 auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,0.15);" id="detail-content">
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(tab, el) {
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+const DETAILS = {
+  sendback: `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div><div style="font-size:16px;font-weight:600;color:var(--gray-800);">申請詳細</div><div style="font-size:12px;color:var(--gray-400);">#2025-0610-038</div></div>
+      <button onclick="closeDetail()" style="font-size:18px;color:var(--gray-400);background:none;border:none;cursor:pointer;">✕</button>
+    </div>
+    <div style="background:var(--orange-pale);border:1px solid rgba(234,88,12,0.2);border-radius:8px;padding:12px;margin-bottom:16px;">
+      <div style="font-size:13px;font-weight:500;color:var(--orange);margin-bottom:4px;">差し戻しが届いています</div>
+      <div style="font-size:12px;color:var(--orange);">担当承認者（鈴木 一郎）から：松本 勇さんの資格証明書を追加してください</div>
+    </div>
+    <table class="confirm-table">
+      <tr><th>種別</th><td>工事作業申請</td></tr>
+      <tr><th>作業日時</th><td>2025/06/10 08:00〜17:00</td></tr>
+      <tr><th>作業場所</th><td>第1工場 B棟</td></tr>
+      <tr><th>現在のステータス</th><td><span class="status-badge" style="background:var(--orange-pale);color:var(--orange);">差し戻し中（申請者へ）</span></td></tr>
+    </table>
+    <div style="margin-top:16px;font-size:12px;font-weight:500;color:var(--gray-600);margin-bottom:8px;">承認履歴</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>申請提出　田中 太郎</div><div style="color:var(--gray-400);">2025/06/08 14:23</div></div></div>
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:4px;flex-shrink:0;"></div><div><div style="color:var(--orange);">差し戻し（申請者へ）　鈴木 一郎</div><div style="color:var(--gray-400);">2025/06/08 16:45</div></div></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+      <button onclick="closeDetail()" class="btn btn-ghost">閉じる</button>
+      <a href="construction_1.html" class="btn btn-primary">修正して再提出する</a>
+    </div>`,
+
+  p1: `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div><div style="font-size:16px;font-weight:600;color:var(--gray-800);">申請詳細</div><div style="font-size:12px;color:var(--gray-400);">#2025-0610-042</div></div>
+      <button onclick="closeDetail()" style="font-size:18px;color:var(--gray-400);background:none;border:none;cursor:pointer;">✕</button>
+    </div>
+    <table class="confirm-table">
+      <tr><th>種別</th><td>工事作業申請</td></tr>
+      <tr><th>作業日時</th><td>2025/06/10 08:00〜17:00</td></tr>
+      <tr><th>作業場所</th><td>第1工場 B棟 機械室</td></tr>
+      <tr><th>現在のステータス</th><td><span class="status-badge" style="background:var(--amber-pale);color:var(--amber);">担当承認待ち（P1）</span></td></tr>
+      <tr><th>承認者</th><td>製造部 鈴木 一郎</td></tr>
+    </table>
+    <div style="margin-top:16px;font-size:12px;font-weight:500;color:var(--gray-600);margin-bottom:8px;">承認履歴</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>申請提出　田中 太郎</div><div style="color:var(--gray-400);">2025/06/09 10:15</div></div></div>
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:4px;flex-shrink:0;"></div><div><div style="color:var(--amber);">担当承認　待機中...</div><div style="color:var(--gray-400);">承認者：鈴木 一郎（製造部）</div></div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px;"><button onclick="closeDetail()" class="btn btn-ghost">閉じる</button></div>`,
+
+  approved: `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <div><div style="font-size:16px;font-weight:600;color:var(--gray-800);">申請詳細</div><div style="font-size:12px;color:var(--gray-400);">#2025-0605-021</div></div>
+      <button onclick="closeDetail()" style="font-size:18px;color:var(--gray-400);background:none;border:none;cursor:pointer;">✕</button>
+    </div>
+    <table class="confirm-table">
+      <tr><th>種別</th><td>納品・引取申請</td></tr>
+      <tr><th>来場日時</th><td>2025/06/05 10:00〜11:00</td></tr>
+      <tr><th>訪問先</th><td>購買部 山本 次郎</td></tr>
+      <tr><th>現在のステータス</th><td><span class="status-badge" style="background:var(--green-pale);color:var(--green);">承認済み・QR発行済み（P3）</span></td></tr>
+    </table>
+    <div style="margin-top:16px;background:var(--green-pale);border-radius:8px;padding:12px;font-size:12px;color:var(--green);">
+      入退館QRと来場案内PDFを登録メールアドレスに送付済みです。
+    </div>
+    <div style="margin-top:16px;font-size:12px;font-weight:500;color:var(--gray-600);margin-bottom:8px;">承認履歴</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>申請提出　田中 太郎</div><div style="color:var(--gray-400);">2025/06/03 15:00</div></div></div>
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>担当承認　山本 次郎（購買部）</div><div style="color:var(--gray-400);">2025/06/03 17:30</div></div></div>
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>グループ承認　田村 部長</div><div style="color:var(--gray-400);">2025/06/04 09:15</div></div></div>
+      <div style="display:flex;gap:10px;font-size:12px;"><div style="width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:4px;flex-shrink:0;"></div><div><div>QR・PDF発行・メール送付完了</div><div style="color:var(--gray-400);">2025/06/04 09:15（自動）</div></div></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px;"><button onclick="closeDetail()" class="btn btn-ghost">閉じる</button></div>`
+};
+
+function showDetail(type) {
+  const m = document.getElementById('detail-modal');
+  document.getElementById('detail-content').innerHTML = DETAILS[type] || '';
+  m.style.display = 'block';
+}
+
+function closeDetail() {
+  document.getElementById('detail-modal').style.display = 'none';
+}
+
+document.getElementById('detail-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeDetail();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工事作業申請 — 車両・書類</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.file-drop { border:1.5px dashed var(--gray-300);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:all 0.15s;background:var(--gray-50); }
+.file-drop:hover { border-color:var(--blue);background:var(--blue-pale); }
+.file-item { display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--gray-200);border-radius:6px;margin-top:8px;background:white; }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+
+<div class="stepper">
+  <div class="step done"><div class="step-num">✓</div><span class="step-label">工事内容入力</span></div>
+  <div class="step-sep"></div>
+  <div class="step done"><div class="step-num">✓</div><span class="step-label">作業者・協力業者</span></div>
+  <div class="step-sep"></div>
+  <div class="step active"><div class="step-num">3</div><span class="step-label">車両・書類</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><div class="step-num">4</div><span class="step-label">確認・提出</span></div>
+</div>
+
+<div class="main">
+  <div class="card">
+    <div class="card-title">車両情報</div>
+    <div id="vehicle-list">
+      <div class="form-row" style="align-items:flex-end;margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">車両番号</label>
+          <input type="text" class="form-input" value="品川 500 あ 1234">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">車種・備考</label>
+          <input type="text" class="form-input" placeholder="例：ハイエース（白）" value="ハイエース（白）">
+        </div>
+      </div>
+    </div>
+    <button onclick="addVehicle()" style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--blue);background:none;border:none;cursor:pointer;padding:4px 0;margin-top:4px;">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
+      車両を追加
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">添付書類</div>
+    <div class="notice-box">工事種別「空調・設備工事」では以下の書類が必要です。</div>
+    <div class="form-group">
+      <label class="form-label">安全計画書<span class="req">※必須</span></label>
+      <div class="file-drop" onclick="fakeUpload('safety')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1.5" style="width:24px;height:24px;margin:0 auto 8px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <div style="font-size:13px;color:var(--gray-500);">クリックしてファイルを選択</div>
+        <div style="font-size:11px;color:var(--gray-400);margin-top:4px;">PDF / Word / Excel（10MB以内）</div>
+      </div>
+      <div id="safety-file" class="file-item" style="display:none;">
+        <svg viewBox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="1.5" style="width:14px;height:14px;flex-shrink:0;"><path d="M9 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V6L9 2z"/></svg>
+        <span style="font-size:12px;flex:1;">安全計画書_山田建設_20250610.pdf</span>
+        <button onclick="document.getElementById('safety-file').style.display='none'" style="font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;">削除</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">作業手順書<span class="opt">任意</span></label>
+      <div class="file-drop" onclick="fakeUpload('manual')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1.5" style="width:24px;height:24px;margin:0 auto 8px;"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <div style="font-size:13px;color:var(--gray-500);">クリックしてファイルを選択</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">注意事項への同意</div>
+    <div style="background:var(--gray-50);border-radius:8px;padding:12px;font-size:12px;color:var(--gray-600);line-height:1.8;margin-bottom:12px;max-height:120px;overflow-y:auto;">
+      1. 作業開始前に必ず構内ルールの説明を受けてください。<br>
+      2. 安全保護具（ヘルメット・安全靴等）を着用してください。<br>
+      3. 作業区域外への立ち入りは禁止です。<br>
+      4. 事故・ヒヤリハットが発生した場合は直ちにMW社担当者に報告してください。<br>
+      5. 作業終了後は必ず退場処理を行ってください。
+    </div>
+    <label class="checkbox-label">
+      <input type="checkbox" id="agree" onchange="toggleAgree()">
+      上記の注意事項を確認し、同意します
+    </label>
+  </div>
+
+  <div class="btn-row btn-row-spread">
+    <a href="construction_2.html" class="btn btn-ghost">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>
+      戻る
+    </a>
+    <a href="construction_4.html" class="btn btn-primary" id="next-btn" style="opacity:0.4;pointer-events:none;">
+      申請内容を確認する
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M6 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+function addVehicle() {
+  const list = document.getElementById('vehicle-list');
+  const div = document.createElement('div');
+  div.className = 'form-row';
+  div.style.cssText = 'align-items:flex-end;margin-bottom:8px;';
+  div.innerHTML = `<div class="form-group" style="margin-bottom:0;"><label class="form-label">車両番号</label><input type="text" class="form-input" placeholder="例：品川 500 あ 5678"></div><div class="form-group" style="margin-bottom:0;"><label class="form-label">車種・備考</label><input type="text" class="form-input" placeholder="例：軽トラック"></div>`;
+  list.appendChild(div);
+}
+function fakeUpload(id) {
+  const el = document.getElementById(id + '-file');
+  if(el) { el.style.display = 'flex'; }
+}
+function toggleAgree() {
+  const btn = document.getElementById('next-btn');
+  const checked = document.getElementById('agree').checked;
+  btn.style.opacity = checked ? '1' : '0.4';
+  btn.style.pointerEvents = checked ? 'auto' : 'none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>廃棄物申請 — 基本情報入力</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body><nav class="navbar">
+  <a class="navbar-brand" href="home.html"><div class="brand-mark"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" fill="white" opacity="0.9"/><rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/><rect x="9" y="9" width="5" height="5" rx="1" fill="white" opacity="0.3"/></svg></div><span class="brand-name">MW 申請サイト</span></a>
+  <div class="navbar-right"><span class="user-badge">山田建設　田中 太郎</span></div>
+</nav>
+<div class="stepper"><div class="step done"><div class="step-num">✓</div><span class="step-label">廃棄物種別選択</span></div><div class="step-sep"></div><div class="step active"><div class="step-num">2</div><span class="step-label">基本情報入力</span></div><div class="step-sep"></div><div class="step "><div class="step-num">3</div><span class="step-label">確認・提出</span></div></div>
+<div class="main">
+<div style="background:var(--teal-pale);border:1px solid rgba(13,148,136,0.2);border-radius:8px;padding:12px;margin-bottom:16px;font-size:12px;color:var(--teal);">
+  選択された種別：<strong>産業廃棄物・廃液（廃油・廃液・廃溶剤）</strong><br>
+  担当管轄：管理部管轄（自動決定）
+</div>
+<div class="card">
+  <div class="card-title">搬出情報</div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">搬出日<span class="req">※</span></label><input type="date" class="form-input"></div>
+    <div class="form-group"><label class="form-label">搬出時刻<span class="req">※</span></label><input type="time" class="form-input"></div>
+  </div>
+  <div class="form-group"><label class="form-label">数量・重量<span class="req">※</span></label><input type="text" class="form-input" placeholder="例：ドラム缶 3本（約600kg）"></div>
+  <div class="form-group"><label class="form-label">搬出元（構内場所）<span class="req">※</span></label><input type="text" class="form-input" placeholder="例：第1工場 廃液保管庫"></div>
+  <div class="form-group"><label class="form-label">MW社担当者<span class="req">※</span></label><input type="text" class="form-input" placeholder="担当者名（管理部）"></div>
+  <div class="form-group"><label class="form-label">マニフェスト番号<span class="req">※</span></label><input type="text" class="form-input" placeholder="マニフェスト番号を入力"></div>
+  <div class="form-group"><label class="form-label">処理業者名<span class="req">※</span></label><input type="text" class="form-input" placeholder="廃棄物処理業者名"></div>
+</div>
+<div class="card">
+  <div class="card-title">来場者・車両情報</div>
+  <div class="form-row">
+    <div class="form-group"><label class="form-label">ドライバー氏名<span class="req">※</span></label><input type="text" class="form-input" placeholder="氏名"></div>
+    <div class="form-group"><label class="form-label">車両番号<span class="req">※</span></label><input type="text" class="form-input" placeholder="品川 500 あ 1234"></div>
+  </div>
+</div>
+<div class="btn-row btn-row-spread">
+  <a href="waste.html" class="btn btn-ghost"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M10 4L6 8l4 4"/></svg>戻る</a>
+  <button class="btn btn-primary" onclick="alert('承認依頼を提出しました。\n\n管理部担当者の承認後に入退館QRが届きます。');location.href='home.html'">承認依頼を提出する <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><polyline points="3 8 6 11 13 4"/></svg></button>
+</div>
+</div></body></html>
